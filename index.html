@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Výzkum regulace emocí – Studie 1</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --warn-bg: #fef3c7;
+    --warn-text: #92400e;
+    --danger-bg: #fee2e2;
+    --danger-text: #991b1b;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --border: #cbd5e1;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 48px;
+  }
+  .topbar {
+    background: #0f172a;
+    color: #fff;
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .topbar-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+  .progress-track {
+    margin-top: 8px;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #38bdf8;
+    width: 10%;
+    transition: width 0.25s ease;
+  }
+  .container {
+    max-width: 760px;
+    margin: 22px auto;
+    padding: 0 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+  }
+  h1 { margin: 0 0 10px; font-size: 1.4rem; color: #0f172a; }
+  h2 { margin: 0 0 12px; font-size: 1.2rem; color: #0f172a; }
+  h3 { margin: 18px 0 8px; font-size: 1.02rem; color: #1e293b; }
+  p { margin: 0 0 12px; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label.field-label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 4px; color: #334155; }
+  input[type="text"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .note {
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.93rem;
+    margin: 12px 0;
+  }
+  .note-info { background: var(--primary-soft); color: #1e3a8a; border: 1px solid #bfdbfe; }
+  .note-warn { background: var(--warn-bg); color: var(--warn-text); border: 1px solid #fde68a; }
+  .note-danger { background: var(--danger-bg); color: var(--danger-text); border: 1px solid #fecaca; }
+  .note-ok { background: var(--ok-bg); color: var(--ok-text); border: 1px solid #bbf7d0; }
+  .btn {
+    border: none;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-secondary { background: #e2e8f0; color: #0f172a; }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-lg { width: 100%; padding: 14px 20px; font-size: 1.05rem; }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .actions {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: #f8fafc;
+    cursor: pointer;
+  }
+  .check-item input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; }
+  .ders-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .ders-q { font-weight: 600; margin-bottom: 8px; font-size: 0.95rem; }
+  .scale-5 {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .scale-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 8px 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    color: var(--text);
+  }
+  .scale-btn.selected {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  .timer-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    margin: 14px 0;
+  }
+  .timer-big {
+    font-size: 2.6rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+    margin: 6px 0 12px;
+  }
+  .vas-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 12px 0;
+  }
+  .vas-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+  input[type="range"] { width: 100%; height: 34px; accent-color: var(--primary); }
+  .scale-ends { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+  .sam-row { display: grid; grid-template-columns: repeat(9, 1fr); gap: 5px; margin: 8px 0 14px; }
+  .sam-btn {
+    border: 2px solid var(--border);
+    background: #fff;
+    border-radius: 10px;
+    padding: 7px 2px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .sam-btn.selected { border-color: var(--primary); background: var(--primary-soft); color: #1e3a8a; }
+  .likert-row { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 6px 0 14px; }
+  .likert-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 2px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .likert-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .hidden { display: none; }
+  @media (max-width: 560px) {
+    .scale-5 { grid-template-columns: 1fr; }
+    .sam-row { gap: 2px; }
+    .sam-btn { padding: 5px 1px; font-size: 0.74rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-row">
+      <span id="stepTitle">Výzkum regulace emocí</span>
+      <span id="stepCounter">Krok 1</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</div>
+
+<div class="container">
+  <div id="app"></div>
+</div>
+
+<script>
+// Volitelná adresa Google Apps Script webové aplikace pro automatické ukládání do Google Tabulky:
+const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbwQZdm2RtwBmRg7_luJASaNNjzGofjTsDAZOigQ7xF86sCTEnDfWpy_MTN_ngQa1jiGEw/exec";
+
+const STORAGE_KEY = "dp_web_experiment_v1";
+const LATIN_SQUARE = {
+  1: ["A", "B", "D", "C"],
+  2: ["B", "C", "A", "D"],
+  3: ["C", "D", "B", "A"],
+  4: ["D", "A", "C", "B"]
+};
+
+const DERS_ITEMS = [
+  { id: 1,  text: "Věnuji pozornost tomu, jak se cítím.", rev: true, sub: "awareness" },
+  { id: 2,  text: "Vůbec nevím, jak se cítím.", rev: false, sub: "clarity" },
+  { id: 3,  text: "Mám problém porozumět tomu, co cítím.", rev: false, sub: "clarity" },
+  { id: 4,  text: "Záleží mi na tom, co cítím.", rev: true, sub: "awareness" },
+  { id: 5,  text: "Jsem zmatený/á z toho, jak se cítím.", rev: false, sub: "clarity" },
+  { id: 6,  text: "Když jsem rozrušený/á, přiznávám si své emoce.", rev: true, sub: "awareness" },
+  { id: 7,  text: "Když jsem rozrušený/á, je mi trapně, že se tak cítím.", rev: false, sub: "nonacceptance" },
+  { id: 8,  text: "Když jsem rozrušený/á, mám problém dokončit svou práci.", rev: false, sub: "goals" },
+  { id: 9,  text: "Když jsem rozrušený/á, nedokážu se ovládat.", rev: false, sub: "impulse" },
+  { id: 10, text: "Když jsem rozrušený/á, tuším, že se nakonec budu cítit velice depresivně.", rev: false, sub: "strategies" },
+  { id: 11, text: "Když jsem rozrušený/á, je pro mě těžké soustředit se na jiné věci.", rev: false, sub: "goals" },
+  { id: 12, text: "Když jsem rozrušený/á, cítím se provinile, že se tak cítím.", rev: false, sub: "nonacceptance" },
+  { id: 13, text: "Když jsem rozrušený/á, mám problém se soustředit.", rev: false, sub: "goals" },
+  { id: 14, text: "Když jsem rozrušený/á, dělá mi problém kontrolovat své chování.", rev: false, sub: "impulse" },
+  { id: 15, text: "Když jsem rozrušený/á, věřím, že nemohu udělat nic pro to, abych se cítil/a lépe.", rev: false, sub: "strategies" },
+  { id: 16, text: "Když jsem rozrušený/á, mám na sebe zlost, za to, že se tak cítím.", rev: false, sub: "nonacceptance" },
+  { id: 17, text: "Když jsem rozrušený/á, ztrácím kontrolu nad svým chováním.", rev: false, sub: "impulse" },
+  { id: 18, text: "Když jsem rozrušený/á, trvá mi dlouho, než se začnu cítit lépe.", rev: false, sub: "strategies" }
+];
+
+const DERS_LABELS = [
+  "1 – téměř nikdy",
+  "2 – občas",
+  "3 – asi v polovině",
+  "4 – většinou",
+  "5 – téměř vždy"
+];
+
+let state = initState();
+let activeTimer = null;
+let activeAudio = null;
+
+function initState() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) return JSON.parse(saved);
+  } catch (e) {}
+  const randomCode = "W" + Math.floor(1000 + Math.random() * 9000);
+  const lsRow = Math.floor(Math.random() * 4) + 1;
+  return {
+    screen: "intro", // intro, ineligible, ders, memories, baseline, round, finish
+    roundIdx: 0,
+    phase: "recall", // recall, pre, audio, post, pause
+    pid: randomCode,
+    consent: false,
+    critAge: true,
+    critPsych: false,
+    critHeart: false,
+    critClient: false,
+    vek: "",
+    pohlavi: "",
+    zkusenost: "",
+    hasGarmin: false,
+    garminModel: "",
+    lsRow,
+    dersAns: {},
+    memories: [
+      { nazev: "", sila: 6 },
+      { nazev: "", sila: 6 },
+      { nazev: "", sila: 6 },
+      { nazev: "", sila: 6 }
+    ],
+    memOrder: [0, 1, 2, 3],
+    hr_base: "",
+    rmssd_base: "",
+    dech_base: "",
+    blocks: [0, 1, 2, 3].map(() => ({
+      vas_pred: 50,
+      sam_val_pred: null,
+      sam_ar_pred: null,
+      vas_po: 50,
+      sam_val_po: null,
+      sam_ar_po: null,
+      man_telo: null,
+      man_odstup: null,
+      man_situace: null,
+      hr_reg: "",
+      rmssd_reg: "",
+      dech_reg: "",
+      chyba_garmin: false,
+      audioPlayed: false
+    })),
+    q_nejblizsi: "",
+    q_nejhur: "",
+    q_praxe: "",
+    submitted: false
+  };
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+function stopMediaAndTimers() {
+  if (activeTimer) {
+    clearInterval(activeTimer);
+    activeTimer = null;
+  }
+  if (activeAudio) {
+    activeAudio.pause();
+    activeAudio = null;
+  }
+}
+
+function goTo(screen, roundIdx = 0, phase = "recall") {
+  stopMediaAndTimers();
+  state.screen = screen;
+  state.roundIdx = roundIdx;
+  state.phase = phase;
+  save();
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function computeProgress() {
+  const s = state.screen;
+  if (s === "intro") return { label: "1. Úvod a souhlas", pct: 8 };
+  if (s === "ineligible") return { label: "Ukončení", pct: 100 };
+  if (s === "ders") return { label: "2. Krátký dotazník", pct: 18 };
+  if (s === "memories") return { label: "3. Výběr 4 situací", pct: 28 };
+  if (s === "baseline") return { label: "4. Klidové měření", pct: 36 };
+  if (s === "round") {
+    const base = 40 + state.roundIdx * 13;
+    const pMap = { recall: 0, pre: 3, audio: 6, post: 9, pause: 11 };
+    return { label: `Kolo ${state.roundIdx + 1} ze 4`, pct: Math.min(95, base + (pMap[state.phase] || 0)) };
+  }
+  return { label: "Závěr a odeslání", pct: 100 };
+}
+
+function samSvg(type, val) {
+  if (type === "val") {
+    const curve = (val - 5) * 2.5;
+    const cy = 22 - curve * 0.3;
+    return `<svg width="30" height="30" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="13" cy="14" r="1.6" fill="currentColor"/>
+      <circle cx="23" cy="14" r="1.6" fill="currentColor"/>
+      <path d="M 11 ${cy} Q 18 ${cy + curve} 25 ${cy}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </svg>`;
+  } else {
+    const r = 2 + (val - 1) * 1.1;
+    const spikes = val >= 6 ? `<line x1="18" y1="3" x2="18" y2="7" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="6" y1="18" x2="10" y2="18" stroke="currentColor" stroke-width="1.8"/>
+      <line x1="26" y1="18" x2="30" y2="18" stroke="currentColor" stroke-width="1.8"/>` : "";
+    return `<svg width="30" height="30" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="18" cy="18" r="${r.toFixed(1)}" fill="currentColor" opacity="0.75"/>
+      ${spikes}
+    </svg>`;
+  }
+}
+
+function samHtml(field, type, currentVal) {
+  let html = `<div class="sam-row">`;
+  for (let v = 1; v <= 9; v++) {
+    const sel = currentVal === v ? "selected" : "";
+    html += `<button type="button" class="sam-btn ${sel}" onclick="setBlockField('${field}', ${v})">${samSvg(type, v)}<span>${v}</span></button>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function likertHtml(field, currentVal) {
+  let html = `<div class="likert-row">`;
+  for (let v = 1; v <= 7; v++) {
+    const sel = currentVal === v ? "selected" : "";
+    html += `<button type="button" class="likert-btn ${sel}" onclick="setBlockField('${field}', ${v})">${v}</button>`;
+  }
+  html += `</div>`;
+  return html;
+}
+
+function render() {
+  const prog = computeProgress();
+  document.getElementById("stepTitle").textContent = "Výzkum regulace emocí";
+  document.getElementById("stepCounter").textContent = prog.label;
+  document.getElementById("progressFill").style.width = prog.pct + "%";
+
+  const app = document.getElementById("app");
+  if (state.screen === "intro") return renderIntro(app);
+  if (state.screen === "ineligible") return renderIneligible(app);
+  if (state.screen === "ders") return renderDers(app);
+  if (state.screen === "memories") return renderMemories(app);
+  if (state.screen === "baseline") return renderBaseline(app);
+  if (state.screen === "round") return renderRound(app);
+  return renderFinish(app);
+}
+
+function renderIntro(app) {
+  app.innerHTML = `
+    <div class="card">
+      <h1>Výzkum krátkých strategií regulace emocí</h1>
+      <p class="muted">
+        Dobrý den, děkuji za ochotu zapojit se do výzkumu k mé diplomové práci (Mgr. Jan Steinbauer, Universitas Humanitas Philia Pragensis, vedoucí Lenka Kučerová).
+        Celý postup zabere zhruba <strong>25–30 minut</strong>. Budete potřebovat klidné místo a sluchátka (nebo zapnutý zvuk).
+      </p>
+      <div class="note note-info">
+        <strong>Před začátkem:</strong> Ideálně 2 hodiny předem nepijte kávu a 24 hodin alkohol.
+        Vzpomínky, které si zapíšete, zůstávají pouze v tomto prohlížeči a nikam se neodesílají.
+      </div>
+
+      <h3>Základní údaje a kritéria účasti</h3>
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div>
+          <label class="field-label">Kód účastníka (pokud jste dostal/a vlastní, přepište)</label>
+          <input type="text" value="${escapeHtml(state.pid)}" oninput="state.pid=this.value.trim().toUpperCase(); save();">
+        </div>
+        <div>
+          <label class="field-label">Věk (18–65 let)</label>
+          <input type="number" min="18" max="65" value="${escapeHtml(state.vek)}" placeholder="např. 36" oninput="state.vek=this.value; save();">
+        </div>
+        <div>
+          <label class="field-label">Pohlaví</label>
+          <select onchange="state.pohlavi=this.value; save();">
+            <option value="">-- vyberte --</option>
+            <option value="Ž" ${state.pohlavi==="Ž"?"selected":""}>Žena</option>
+            <option value="M" ${state.pohlavi==="M"?"selected":""}>Muž</option>
+            <option value="J" ${state.pohlavi==="J"?"selected":""}>Jiné / nechci uvádět</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label">Zkušenost s relaxací / meditací</label>
+          <select onchange="state.zkusenost=this.value; save();">
+            <option value="">-- vyberte --</option>
+            <option value="Žádná" ${state.zkusenost==="Žádná"?"selected":""}>Žádná</option>
+            <option value="Občasná" ${state.zkusenost==="Občasná"?"selected":""}>Občasná</option>
+            <option value="Pravidelná" ${state.zkusenost==="Pravidelná"?"selected":""}>Pravidelná</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="check-item">
+        <input type="checkbox" ${state.hasGarmin?"checked":""} onchange="state.hasGarmin=this.checked; save(); render();">
+        <span><strong>Mám na ruce hodinky Garmin s funkcí „Snímek zdravotního stavu“ (Health Snapshot)</strong> a změří mi při pokusech tep, HRV a dech.</span>
+      </label>
+      ${state.hasGarmin ? `
+        <div style="margin:8px 0 14px;">
+          <label class="field-label">Model vašich hodinek Garmin (např. Forerunner 265, fēnix 7, Venu 3)</label>
+          <input type="text" value="${escapeHtml(state.garminModel)}" placeholder="napište model hodinek" oninput="state.garminModel=this.value; save();">
+        </div>
+      ` : ""}
+
+      <h3>Potvrzení podmínek účasti</h3>
+      <label class="check-item">
+        <input type="checkbox" ${state.critAge?"checked":""} onchange="state.critAge=this.checked; save();">
+        <span>Je mi mezi 18 a 65 lety.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" ${state.critPsych?"checked":""} onchange="state.critPsych=this.checked; save();">
+        <span>V současné době se léčím u psychiatra nebo prožívám psychicky velmi náročné období.</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" ${state.critHeart?"checked":""} onchange="state.critHeart=this.checked; save();">
+        <span>Mám onemocnění srdce nebo užívám léky ovlivňující srdeční frekvenci (např. betablokátory).</span>
+      </label>
+      <label class="check-item">
+        <input type="checkbox" ${state.critClient?"checked":""} onchange="state.critClient=this.checked; save();">
+        <span>Jsem v současné době u Jana Steinbauera v terapii nebo koučinku.</span>
+      </label>
+      <label class="check-item" style="background:#eff6ff;border-color:#bfdbfe;">
+        <input type="checkbox" ${state.consent?"checked":""} onchange="state.consent=this.checked; save();">
+        <span><strong>Informovaný souhlas:</strong> Účast je dobrovolná, mohu kdykoli skončit a souhlasím s anonymním zpracováním odpovědí pro diplomovou práci.</span>
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="resetAll()">Začít úplně znovu</button>
+        <button class="btn btn-primary" onclick="submitIntro()">Pokračovat →</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitIntro() {
+  if (!state.consent) {
+    alert("Pro pokračování prosím potvrďte informovaný souhlas.");
+    return;
+  }
+  if (!state.vek || !state.pohlavi) {
+    alert("Doplňte prosím věk a pohlaví.");
+    return;
+  }
+  if (!state.critAge || state.critPsych || state.critHeart || state.critClient) {
+    goTo("ineligible");
+    return;
+  }
+  goTo("ders");
+}
+
+function renderIneligible(app) {
+  app.innerHTML = `
+    <div class="card">
+      <h2>Děkujeme za váš zájem</h2>
+      <p>Podle zadaných podmínek účasti se tohoto pokusu bohužel nemůžete zúčastnit (výzkum je určen dospělým ve věku 18–65 let bez srdeční léčby, akutní psychiatrické péče a mimo klientský vztah s autorem).</p>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="goTo('intro')">← Zpět na úvod</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderDers(app) {
+  let itemsHtml = "";
+  DERS_ITEMS.forEach(item => {
+    const val = state.dersAns[item.id];
+    itemsHtml += `<div class="ders-item">
+      <div class="ders-q">${item.id}. ${item.text}</div>
+      <div class="scale-5">`;
+    for (let v = 1; v <= 5; v++) {
+      const sel = val === v ? "selected" : "";
+      itemsHtml += `<button type="button" class="scale-btn ${sel}" onclick="setDers(${item.id}, ${v})">${DERS_LABELS[v-1]}</button>`;
+    }
+    itemsHtml += `</div></div>`;
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Jak obvykle prožíváte a zvládáte emoce</h2>
+      <p class="muted">Vyberte prosím u každého tvrzení, jak často pro vás platí (cca 3 minuty).</p>
+      ${itemsHtml}
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="goTo('intro')">← Zpět</button>
+        <button class="btn btn-primary" onclick="submitDers()">Pokračovat →</button>
+      </div>
+    </div>
+  `;
+}
+
+function setDers(id, val) {
+  state.dersAns[id] = val;
+  save();
+  render();
+}
+
+function submitDers() {
+  const missing = DERS_ITEMS.filter(i => !state.dersAns[i.id]);
+  if (missing.length > 0) {
+    alert(`Doplňte prosím ještě otázku č. ${missing[0].id}.`);
+    return;
+  }
+  goTo("memories");
+}
+
+function calcDersScores() {
+  const subs = { awareness: 0, clarity: 0, nonacceptance: 0, goals: 0, impulse: 0, strategies: 0 };
+  DERS_ITEMS.forEach(item => {
+    const raw = Number(state.dersAns[item.id] || 0);
+    const val = item.rev ? (6 - raw) : raw;
+    subs[item.sub] += val;
+  });
+  const total = Object.values(subs).reduce((a, b) => a + b, 0);
+  return { total, subs };
+}
+
+function renderMemories(app) {
+  let memHtml = "";
+  state.memories.forEach((m, idx) => {
+    const warn = (m.sila < 5 || m.sila > 8)
+      ? `<span style="color:#b45309;font-size:0.84rem;font-weight:600;">Doporučujeme situaci se silou 5–8</span>`
+      : `<span style="color:#166534;font-size:0.84rem;">V pořádku (5–8)</span>`;
+    memHtml += `
+      <div class="vas-box">
+        <label class="field-label">Situace ${idx + 1} – krátký název jen pro vás (zůstává jen u vás)</label>
+        <input type="text" value="${escapeHtml(m.nazev)}" placeholder="např. Nepříjemný e-mail z práce"
+          oninput="state.memories[${idx}].nazev=this.value; save();">
+        <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.9rem;font-weight:600;">Jak silně vás rozruší ještě dnes (0–10): <strong>${m.sila}</strong></span>
+          ${warn}
+        </div>
+        <input type="range" min="0" max="10" value="${m.sila}"
+          oninput="state.memories[${idx}].sila=Number(this.value); save(); render();">
+      </div>
+    `;
+  });
+
+  app.innerHTML = `
+    <div class="card">
+      <h2>Výběr 4 vzpomínek</h2>
+      <p class="muted">
+        Vzpomeňte si prosím na <strong>4 různé situace z posledních 6 měsíců</strong>, kdy jste byl/a naštvaný/á nebo frustrovaný/á.
+        Vyberte středně silné situace (<strong>5–8 z 10</strong>) — ne nic traumatického.
+      </p>
+      ${memHtml}
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="goTo('ders')">← Zpět</button>
+        <button class="btn btn-primary" onclick="submitMemories()">Pokračovat →</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitMemories() {
+  if (state.memories.some(m => !m.nazev.trim())) {
+    alert("Napište prosím krátký název ke všem 4 situacím, abyste věděl/a, na co si v každém kole vzpomenout.");
+    return;
+  }
+  const arr = [0, 1, 2, 3];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  state.memOrder = arr;
+  save();
+  if (state.hasGarmin) goTo("baseline");
+  else goTo("round", 0, "recall");
+}
+
+function renderBaseline(app) {
+  app.innerHTML = `
+    <div class="card">
+      <h2>Klidové měření hodinkami Garmin (2 minuty)</h2>
+      <div class="note note-info">
+        Pohodlně se usaďte a <strong>obě ruce s dlaněmi volně položenými na stůl nechte v klidu</strong> ještě před spuštěním měření.
+        Na hodinkách otevřete <strong>Snímek zdravotního stavu (Health Snapshot)</strong>, spusťte ho a klikněte na odpočet níže.
+      </div>
+      <div class="timer-card">
+        <div class="muted">Klidový baseline</div>
+        <div class="timer-big" id="timerDisplay">02:00</div>
+        <button class="btn btn-primary" onclick="startCountdown(120, 'baselineDoneBtn')">Spustit odpočet 2:00</button>
+      </div>
+      <h3>Hodnoty z displeje hodinek po skončení snímku</h3>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Průměrný tep (bpm)</label>
+          <input type="number" step="0.1" value="${escapeHtml(state.hr_base)}" oninput="state.hr_base=this.value; save();">
+        </div>
+        <div>
+          <label class="field-label">HRV – RMSSD (ms)</label>
+          <input type="number" step="0.1" value="${escapeHtml(state.rmssd_base)}" oninput="state.rmssd_base=this.value; save();">
+        </div>
+        <div>
+          <label class="field-label">Dechová frekvence (dechů/min)</label>
+          <input type="number" step="0.1" value="${escapeHtml(state.dech_base)}" oninput="state.dech_base=this.value; save();">
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondary" onclick="goTo('memories')">← Zpět</button>
+        <button class="btn btn-primary" id="baselineDoneBtn" onclick="goTo('round', 0, 'recall')">Pokračovat na 1. kolo →</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderRound(app) {
+  const b = state.roundIdx;
+  const seq = LATIN_SQUARE[state.lsRow];
+  const cond = seq[b];
+  const bd = state.blocks[b];
+  const mem = state.memories[state.memOrder[b]];
+
+  if (state.phase === "recall") {
+    app.innerHTML = `
+      <div class="card">
+        <h2>Kolo ${b + 1} ze 4 · Vybavení situace (1 minuta)</h2>
+        <div class="note note-info">
+          <strong>Vaše situace:</strong> „${escapeHtml(mem.nazev)}“<br>
+          Vraťte se do té situace v duchu, jako by se děla právě teď. Kde jste byl/a? Kdo tam byl? Co se stalo?
+        </div>
+        <div class="timer-card">
+          <div class="muted">Čas na vybavení situace</div>
+          <div class="timer-big" id="timerDisplay">01:00</div>
+          <button class="btn btn-primary" onclick="startCountdown(60)">Spustit 1:00</button>
+        </div>
+        <div class="actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="goTo('round', ${b}, 'pre')">Pokračovat na hodnocení →</button>
+        </div>
+      </div>
+    `;
+  } else if (state.phase === "pre") {
+    app.innerHTML = `
+      <div class="card">
+        <h2>Kolo ${b + 1} ze 4 · Jak se teď cítíte?</h2>
+        <div class="vas-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="field-label" style="margin:0;">Jak silně teď prožíváte negativní emoci spojenou s touto situací?</label>
+            <span class="vas-num" id="vasNum">${bd.vas_pred}</span>
+          </div>
+          <input type="range" min="0" max="100" value="${bd.vas_pred}" oninput="setVasLive('vas_pred', Number(this.value))">
+          <div class="scale-ends"><span>0 = vůbec</span><span>100 = nejsilněji, jak si umím představit</span></div>
+        </div>
+        <label class="field-label">Jak nepříjemně / příjemně se teď cítíte? (1 = velmi nepříjemně, 9 = velmi příjemně)</label>
+        ${samHtml("sam_val_pred", "val", bd.sam_val_pred)}
+        <label class="field-label">Jak jste klidný/á vs. rozrušený/á? (1 = zcela klidný/á, 9 = velmi rozrušený/á)</label>
+        ${samHtml("sam_ar_pred", "ar", bd.sam_ar_pred)}
+        <div class="actions">
+          <button class="btn btn-secondary" onclick="goTo('round', ${b}, 'recall')">← Zpět</button>
+          <button class="btn btn-primary" onclick="nextFromPre(${b})">Pokračovat k instrukci →</button>
+        </div>
+      </div>
+    `;
+  } else if (state.phase === "audio") {
+    const garminMsg = state.hasGarmin
+      ? `<div class="note note-warn"><strong>Garmin:</strong> Položte ruku s hodinkami volně na stůl dlaní nahoru, spusťte <strong>Snímek zdravotního stavu</strong> a hned poté klepněte na Spustit nahrávku.</div>`
+      : `<div class="note note-info">Pohodlně se usaďte, nasaďte si sluchátka a spusťte zvukovou instrukci níže (trvá přesně 2 minuty).</div>`;
+
+    app.innerHTML = `
+      <div class="card">
+        <h2>Kolo ${b + 1} ze 4 · Zvuková instrukce (2 minuty)</h2>
+        ${garminMsg}
+        <div class="timer-card">
+          <div class="muted">Zbývající čas nahrávky</div>
+          <div class="timer-big" id="audioTimerDisplay">02:00</div>
+          <button class="btn btn-accent btn-lg" id="playAudioBtn" onclick="playInstruction('${cond}', ${b})">
+            ▶ Spustit instrukci (2:00)
+          </button>
+          <p class="muted" id="audioStatus" style="margin-top:10px;margin-bottom:0;">
+            ${bd.audioPlayed ? "Nahrávka dokončena, můžete pokračovat." : "Po spuštění jen poslouchejte a řiďte se hlasem."}
+          </p>
+        </div>
+        <div class="actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="goTo('round', ${b}, 'post')">Pokračovat po skončení →</button>
+        </div>
+      </div>
+    `;
+  } else if (state.phase === "post") {
+    const garminInputs = state.hasGarmin ? `
+      <h3>Hodnoty z hodinek Garmin za toto kolo</h3>
+      <div class="grid-2">
+        <div>
+          <label class="field-label">Průměrný tep (bpm)</label>
+          <input type="number" step="0.1" value="${escapeHtml(bd.hr_reg)}" oninput="state.blocks[${b}].hr_reg=this.value; save();">
+        </div>
+        <div>
+          <label class="field-label">HRV – RMSSD (ms)</label>
+          <input type="number" step="0.1" value="${escapeHtml(bd.rmssd_reg)}" oninput="state.blocks[${b}].rmssd_reg=this.value; save();">
+        </div>
+        <div>
+          <label class="field-label">Dechová frekvence</label>
+          <input type="number" step="0.1" value="${escapeHtml(bd.dech_reg)}" oninput="state.blocks[${b}].dech_reg=this.value; save();">
+        </div>
+      </div>
+      <label class="check-item" style="margin-top:10px;">
+        <input type="checkbox" ${bd.chyba_garmin?"checked":""} onchange="state.blocks[${b}].chyba_garmin=this.checked; save();">
+        <span>Snímek na hodinkách se nepodařil / přerušil</span>
+      </label>
+    ` : "";
+
+    app.innerHTML = `
+      <div class="card">
+        <h2>Kolo ${b + 1} ze 4 · Hodnocení PO instrukci</h2>
+        <div class="vas-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <label class="field-label" style="margin:0;">Jak silně teď prožíváte negativní emoci spojenou s touto situací?</label>
+            <span class="vas-num" id="vasNum">${bd.vas_po}</span>
+          </div>
+          <input type="range" min="0" max="100" value="${bd.vas_po}" oninput="setVasLive('vas_po', Number(this.value))">
+          <div class="scale-ends"><span>0 = vůbec</span><span>100 = nejsilněji, jak si umím představit</span></div>
+        </div>
+        <label class="field-label">Jak nepříjemně / příjemně se teď cítíte? (1–9)</label>
+        ${samHtml("sam_val_po", "val", bd.sam_val_po)}
+        <label class="field-label">Jak jste klidný/á vs. rozrušený/á? (1–9)</label>
+        ${samHtml("sam_ar_po", "ar", bd.sam_ar_po)}
+
+        <h3>Krátká zpětná vazba (1 = vůbec, 7 = úplně)</h3>
+        <label class="field-label">Nakolik se vám podařilo uvolnit tělo?</label>
+        ${likertHtml("man_telo", bd.man_telo)}
+        <label class="field-label">Nakolik se vám podařilo dívat se na sebe zvenku?</label>
+        ${likertHtml("man_odstup", bd.man_odstup)}
+        <label class="field-label">Nakolik jste během techniky zůstal/a u vybrané situace (neodváděl/a pozornost jinam)?</label>
+        ${likertHtml("man_situace", bd.man_situace)}
+
+        ${garminInputs}
+        <div class="actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="nextFromPost(${b})">${b < 3 ? "Přejít na krátkou pauzu →" : "Pokračovat k závěru →"}</button>
+        </div>
+      </div>
+    `;
+  } else if (state.phase === "pause") {
+    app.innerHTML = `
+      <div class="card">
+        <h2>Krátká pauza před dalším kolem (2 minuty)</h2>
+        <p class="muted">Nechte situaci odeznít, klidně se rozhlédněte po místnosti nebo se napijte vody, než začne další kolo.</p>
+        <div class="timer-card">
+          <div class="muted">Odpočinek</div>
+          <div class="timer-big" id="timerDisplay">02:00</div>
+          <button class="btn btn-secondary" onclick="startCountdown(120)">Spustit odpočet 2:00</button>
+        </div>
+        <div class="actions">
+          <span></span>
+          <button class="btn btn-primary" onclick="goTo('round', ${b + 1}, 'recall')">Spustit Kolo ${b + 2} →</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function setVasLive(field, val) {
+  state.blocks[state.roundIdx][field] = val;
+  save();
+  const el = document.getElementById("vasNum");
+  if (el) el.textContent = val;
+}
+
+function setBlockField(field, val) {
+  state.blocks[state.roundIdx][field] = val;
+  save();
+  render();
+}
+
+function nextFromPre(b) {
+  const bd = state.blocks[b];
+  if (!bd.sam_val_pred || !bd.sam_ar_pred) {
+    alert("Klikněte prosím na oba obrázkové řádky (1–9).");
+    return;
+  }
+  goTo("round", b, "audio");
+}
+
+function nextFromPost(b) {
+  const bd = state.blocks[b];
+  if (!bd.sam_val_po || !bd.sam_ar_po || !bd.man_telo || !bd.man_odstup || !bd.man_situace) {
+    alert("Vyplňte prosím všechna hodnocení i tři otázky zpětné vazby.");
+    return;
+  }
+  if (b < 3) goTo("round", b, "pause");
+  else goTo("finish");
+}
+
+function startCountdown(seconds) {
+  stopMediaAndTimers();
+  let rem = seconds;
+  const el = document.getElementById("timerDisplay");
+  const update = () => {
+    if (!el) return;
+    const m = Math.floor(rem / 60);
+    const s = rem % 60;
+    el.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  };
+  update();
+  activeTimer = setInterval(() => {
+    if (rem > 0) {
+      rem--;
+      update();
+    } else {
+      stopMediaAndTimers();
+    }
+  }, 1000);
+}
+
+function playInstruction(cond, b) {
+  stopMediaAndTimers();
+  const btn = document.getElementById("playAudioBtn");
+  const status = document.getElementById("audioStatus");
+  const disp = document.getElementById("audioTimerDisplay");
+
+  activeAudio = new Audio(`audio/${cond}.mp3`);
+  btn.disabled = true;
+  btn.textContent = "Přehrává se instrukce…";
+  status.textContent = "Nahrávka běží. Sledujte pokyny v hlasu.";
+
+  activeAudio.addEventListener("timeupdate", () => {
+    if (!activeAudio || !disp) return;
+    const total = isFinite(activeAudio.duration) ? activeAudio.duration : 120;
+    const rem = Math.max(0, Math.ceil(total - activeAudio.currentTime));
+    const m = Math.floor(rem / 60);
+    const s = rem % 60;
+    disp.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+  });
+
+  activeAudio.addEventListener("ended", () => {
+    state.blocks[b].audioPlayed = true;
+    save();
+    if (status) status.textContent = "Nahrávka skončila. Můžete přejít na hodnocení.";
+    if (btn) btn.textContent = "✓ Nahrávka dokončena";
+  });
+
+  activeAudio.addEventListener("error", () => {
+    if (status) status.textContent = "Nepodařilo se načíst audio/" + cond + ".mp3. Zkontrolujte připojení nebo složku audio.";
+    if (btn) { btn.disabled = false; btn.textContent = "Zkusit znovu"; }
+  });
+
+  activeAudio.play().catch(() => {
+    if (btn) { btn.disabled = false; btn.textContent = "▶ Spustit instrukci (2:00)"; }
+  });
+}
+
+function renderFinish(app) {
+  app.innerHTML = `
+    <div class="card">
+      <h2>Závěr – moc děkuji za účast</h2>
+      <p class="muted">
+        Výzkum srovnává dvě krátké strategie regulace emocí: uvolnění těla s pomalým dechem a Franklův sebeodstup (pohled na sebe zvenku), a to samostatně i dohromady.
+        Pokud by v některé ze vzpomínek zůstalo nepříjemné napětí, ještě chvíli si klidně a pomalu dýchejte. Kontakt pro dotazy: <strong>jan.steinbauer@student.humanitaspraha.cz</strong>.
+      </p>
+
+      <h3>Tři krátké otázky na závěr (nepovinné)</h3>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">1. Který postup vám byl nejbližší a proč?</label>
+        <textarea oninput="state.q_nejblizsi=this.value; save();">${escapeHtml(state.q_nejblizsi)}</textarea>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">2. Co vám šlo nejhůř?</label>
+        <textarea oninput="state.q_nejhur=this.value; save();">${escapeHtml(state.q_nejhur)}</textarea>
+      </div>
+      <div style="margin-bottom:14px;">
+        <label class="field-label">3. Použil/a byste něco z toho v běžném životě?</label>
+        <textarea oninput="state.q_praxe=this.value; save();">${escapeHtml(state.q_praxe)}</textarea>
+      </div>
+
+      ${WEBHOOK_URL ? `
+        <button class="btn btn-primary btn-lg" onclick="sendToWebhook()" ${state.submitted?"disabled":""}>
+          ${state.submitted ? "✓ Výsledky byly odeslány" : "Odeslat výsledky výzkumníkovi"}
+        </button>
+        <p id="sendStatus" class="muted" style="margin-top:8px;"></p>
+      ` : `
+        <div class="note note-warn">
+          Automatické odesílání na Google Tabulku zatím není připojené (<code>WEBHOOK_URL</code> je prázdné). Stáhněte si prosím výsledky jako CSV soubor tlačítkem níže.
+        </div>
+      `}
+
+      <div class="actions">
+        <button class="btn btn-accent" onclick="downloadCSV()">Stáhnout výsledky (CSV)</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Nové měření</button>
+      </div>
+    </div>
+  `;
+}
+
+function buildRows() {
+  const ders = calcDersScores();
+  const seq = LATIN_SQUARE[state.lsRow];
+  const rows = [];
+  for (let b = 0; b < 4; b++) {
+    const cond = seq[b];
+    const som = (cond === "B" || cond === "D") ? 1 : 0;
+    const odst = (cond === "C" || cond === "D") ? 1 : 0;
+    const bd = state.blocks[b];
+    const pokles = Number(bd.vas_pred) - Number(bd.vas_po);
+    let duvod = "";
+    if (Number(bd.vas_pred) < 20) duvod = "vas_pod_20";
+    else if (bd.chyba_garmin) duvod = "chyba_garmin";
+
+    rows.push({
+      id: state.pid,
+      vek: state.vek,
+      pohlavi: state.pohlavi,
+      zkusenost: state.zkusenost,
+      ma_garmin: state.hasGarmin ? 1 : 0,
+      garmin_model: state.garminModel,
+      latinsky_radek: state.lsRow,
+      poradi: b + 1,
+      podminka: cond,
+      somatika: som,
+      odstup: odst,
+      ders_sf: ders.total,
+      ders_awareness: ders.subs.awareness,
+      ders_clarity: ders.subs.clarity,
+      ders_nonacceptance: ders.subs.nonacceptance,
+      ders_goals: ders.subs.goals,
+      ders_impulse: ders.subs.impulse,
+      ders_strategies: ders.subs.strategies,
+      hr_baseline: state.hr_base,
+      rmssd_baseline: state.rmssd_base,
+      dech_baseline: state.dech_base,
+      vzpominka_sila: state.memories[state.memOrder[b]].sila,
+      vas_pred: bd.vas_pred,
+      vas_po: bd.vas_po,
+      vas_pokles: pokles,
+      sam_val_pred: bd.sam_val_pred ?? "",
+      sam_val_po: bd.sam_val_po ?? "",
+      sam_ar_pred: bd.sam_ar_pred ?? "",
+      sam_ar_po: bd.sam_ar_po ?? "",
+      hr_reg: bd.hr_reg,
+      rmssd_reg: bd.rmssd_reg,
+      dech_reg: bd.dech_reg,
+      man_telo: bd.man_telo ?? "",
+      man_odstup: bd.man_odstup ?? "",
+      man_situace: bd.man_situace ?? "",
+      vyrazeno_duvod: duvod,
+      q_nejblizsi: state.q_nejblizsi,
+      q_nejhur: state.q_nejhur,
+      q_praxe: state.q_praxe
+    });
+  }
+  return rows;
+}
+
+async function sendToWebhook() {
+  if (!WEBHOOK_URL) return;
+  const st = document.getElementById("sendStatus");
+  st.textContent = "Odesílám výsledky…";
+  try {
+    await fetch(WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rows: buildRows() })
+    });
+    state.submitted = true;
+    save();
+    render();
+  } catch (e) {
+    st.textContent = "Odeslání se nepodařilo, použijte prosím tlačítko Stáhnout výsledky (CSV).";
+  }
+}
+
+function downloadCSV() {
+  const rows = buildRows();
+  const headers = Object.keys(rows[0]);
+  const esc = v => {
+    const s = (v === null || v === undefined) ? "" : String(v);
+    return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
+  const lines = [headers.join(",")];
+  rows.forEach(r => lines.push(headers.map(h => esc(r[h])).join(",")));
+  const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `vysledky_${state.pid}.csv`;
+  a.click();
+}
+
+function resetAll() {
+  if (!confirm("Opravdu smazat rozpracovaná data a začít znovu?")) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = initState();
+  render();
+}
+
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+render();
+</script>
+</body>
+</html>
