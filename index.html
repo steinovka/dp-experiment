@@ -305,6 +305,7 @@ function initState() {
     pohlavi: "",
     zkusenost: "",
     hasGarmin: false,
+    sVyzkumnikem: false,
     garminModel: "",
     lsRow,
     dersAns: {},
@@ -453,7 +454,7 @@ function renderIntro(app) {
         Celý postup zabere zhruba <strong>25–30 minut</strong>. Budete potřebovat klidné místo a sluchátka (nebo zapnutý zvuk).
       </p>
       <div class="note note-info">
-        <strong>Před začátkem:</strong> Ideálně 2 hodiny předem nepijte kávu a 24 hodin alkohol.
+        <strong>Před začátkem:</strong> Ideálně 2 hodiny předem nepijte kávu ani čaj a nejezte, 24 hodin nepijte alkohol, den předem vynechte intenzivní trénink a noc předtím se normálně vyspěte.
         Vzpomínky, které si zapíšete, zůstávají pouze v tomto prohlížeči a nikam se neodesílají.
       </div>
 
@@ -497,6 +498,11 @@ function renderIntro(app) {
           <input type="text" value="${escapeHtml(state.garminModel)}" placeholder="napište model hodinek" oninput="state.garminModel=this.value; save();">
         </div>
       ` : ""}
+
+      <label class="check-item">
+        <input type="checkbox" ${state.sVyzkumnikem?"checked":""} onchange="state.sVyzkumnikem=this.checked; save();">
+        <span>Vyplňuji za přítomnosti výzkumníka.</span>
+      </label>
 
       <h3>Potvrzení podmínek účasti</h3>
       <label class="check-item">
@@ -1040,7 +1046,8 @@ function buildRows() {
       vyrazeno_duvod: duvod,
       q_nejblizsi: state.q_nejblizsi,
       q_nejhur: state.q_nejhur,
-      q_praxe: state.q_praxe
+      q_praxe: state.q_praxe,
+      forma: state.sVyzkumnikem ? "s_vyzkumnikem" : "samostatne"
     });
   }
   return rows;
