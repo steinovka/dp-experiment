@@ -287,7 +287,11 @@ let activeAudio = null;
 function initState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed && !parsed.submitted) return parsed;
+      localStorage.removeItem(STORAGE_KEY);
+    }
   } catch (e) {}
   const randomCode = "W" + Math.floor(1000 + Math.random() * 9000);
   const lsRow = Math.floor(Math.random() * 4) + 1;
@@ -1065,7 +1069,7 @@ async function sendToWebhook() {
       body: JSON.stringify({ rows: buildRows() })
     });
     state.submitted = true;
-    save();
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
     render();
   } catch (e) {
     st.textContent = "Odeslání se nepodařilo, použijte prosím tlačítko Stáhnout výsledky (CSV).";
@@ -1089,7 +1093,7 @@ function downloadCSV() {
 }
 
 function resetAll() {
-  if (!confirm("Opravdu smazat rozpracovaná data a začít znovu?")) return;
+  if (!state.submitted && !confirm("Opravdu smazat rozpracovaná data a začít znovu?")) return;
   localStorage.removeItem(STORAGE_KEY);
   state = initState();
   render();
