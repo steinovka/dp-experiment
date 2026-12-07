@@ -741,7 +741,7 @@ function renderRound(app) {
             <span class="vas-num" id="vasNum">${vasLabel}</span>
           </div>
           <input type="range" min="0" max="100" value="${bd.vas_pred}" oninput="setVasLive('vas_pred', Number(this.value))" onchange="setVasLive('vas_pred', Number(this.value))">
-          <div class="scale-ends"><span>0 = vůbec</span><span>100 = nejsilněji, jak si umím představit</span></div>
+          <div class="scale-ends"><span>0 = žádný vztek (úplný klid)</span><span>100 = nejsilnější vztek / frustrace</span></div>
         </div>
         <label class="field-label">Jak nepříjemně / příjemně se teď cítíte? (1 = velmi nepříjemně, 9 = velmi příjemně)</label>
         ${samHtml("sam_val_pred", "val", bd.sam_val_pred)}
@@ -811,7 +811,7 @@ function renderRound(app) {
             <span class="vas-num" id="vasNum">${vasPoLabel}</span>
           </div>
           <input type="range" min="0" max="100" value="${bd.vas_po}" oninput="setVasLive('vas_po', Number(this.value))" onchange="setVasLive('vas_po', Number(this.value))">
-          <div class="scale-ends"><span>0 = vůbec</span><span>100 = nejsilněji, jak si umím představit</span></div>
+          <div class="scale-ends"><span>0 = žádný vztek (úplný klid)</span><span>100 = nejsilnější vztek / frustrace</span></div>
         </div>
         <label class="field-label">Jak nepříjemně / příjemně se teď cítíte? (1–9)</label>
         ${samHtml("sam_val_po", "val", bd.sam_val_po)}
