@@ -631,11 +631,12 @@ function renderMemories(app) {
         <input type="text" value="${escapeHtml(m.nazev)}" placeholder="např. Nepříjemný e-mail z práce"
           oninput="state.memories[${idx}].nazev=this.value; save();">
         <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
-          <span style="font-size:0.9rem;font-weight:600;">Jak silně vás rozruší ještě dnes (0–10): <strong>${m.sila}</strong></span>
-          ${warn}
+          <span style="font-size:0.9rem;font-weight:600;">Jak silně vás rozruší ještě dnes (0–10): <strong id="memSila_${idx}">${m.sila}</strong></span>
+          <span id="memWarn_${idx}">${warn}</span>
         </div>
         <input type="range" min="0" max="10" value="${m.sila}"
-          oninput="state.memories[${idx}].sila=Number(this.value); save(); render();">
+          oninput="setMemSila(${idx}, Number(this.value))"
+          onchange="setMemSila(${idx}, Number(this.value))">
       </div>
     `;
   });
@@ -654,6 +655,19 @@ function renderMemories(app) {
       </div>
     </div>
   `;
+}
+
+function setMemSila(idx, val) {
+  state.memories[idx].sila = val;
+  save();
+  const numEl = document.getElementById("memSila_" + idx);
+  if (numEl) numEl.textContent = val;
+  const warnEl = document.getElementById("memWarn_" + idx);
+  if (warnEl) {
+    warnEl.innerHTML = (val < 5 || val > 8)
+      ? `<span style="color:#b45309;font-size:0.84rem;font-weight:600;">Doporučujeme situaci se silou 5–8</span>`
+      : `<span style="color:#166534;font-size:0.84rem;">V pořádku (5–8)</span>`;
+  }
 }
 
 function submitMemories() {
